@@ -1,2 +1,2 @@
 # password-generator
-A simple password generator built with Python.
+A simple password generator.
