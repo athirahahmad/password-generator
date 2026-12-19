@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>Password Generator</h1>
+            <p>Create a strong and secure password.</p>
+        </header>
+
+        <section class="generator">
+
+            <!-- Password Display -->
+            <div class="password-box">
+                <input
+                    type="text"
+                    id="password"
+                    placeholder="Your password will appear here"
+                    readonly
+                    aria-label="Generated password"
+                >
+
+                <button id="copyBtn" class="copy-btn"
+                    title="Copy password" aria-label="Copy password">
+                    📋
+                </button>
+            </div>
+
+            <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+
+            <!-- Password Strength -->
+            <div class="strength-container">
+                <div class="strength-bar">
+                    <div id="strengthBar"></div>
+                </div>
+                <p id="strengthText">Password strength: Not generated</p>
+            </div>
+
+            <!-- Password Length -->
+            <div class="length-section">
+
+                <div class="section-heading">
+                    <label for="length">Password length</label>
+                    <span id="lengthValue">15</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="length"
+                    min="8"
+                    max="64"
+                    value="15"
+                >
+
+            </div>
+
+            <!-- Character Options -->
+            <div class="options-section">
+
+                <h2>Customize Your Password</h2>
+
+                <div class="options-grid">
+
+                    <label class="option">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span>a-z</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" id="uppercase">
+                        <span>A-Z</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" id="numbers">
+                        <span>0-9</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" id="symbols">
+                        <span>!@#$%^&*</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" id="repeating">
+                        <span>Repeating Characters</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" id="spaces">
+                        <span>Including Spaces</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generateBtn" class="generate-btn">
+                GENERATE PASSWORD
+            </button>
+
+            <p id="errorMessage" class="error-message"
+                aria-live="polite"></p>
+
+        </section>
+
+        <footer>
+            <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
