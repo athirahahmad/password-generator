@@ -1,3 +1,9 @@
+// ======================================
+// PASSWORD GENERATOR
+// JavaScript Functionality
+// ======================================
+
+
 // Get HTML Elements
 
 const passwordDisplay = document.getElementById("password");
@@ -42,6 +48,8 @@ function generatePassword() {
 
     const length = Number(lengthSlider.value);
 
+    // Get Character Options
+
     const lowercase = document.getElementById("lowercase").checked;
     const uppercase = document.getElementById("uppercase").checked;
     const numbers = document.getElementById("numbers").checked;
@@ -49,6 +57,7 @@ function generatePassword() {
 
     const repeating = document.getElementById("repeating").checked;
     const spaces = document.getElementById("spaces").checked;
+
 
     // Character Categories
 
@@ -70,9 +79,11 @@ function generatePassword() {
         categories.push("!@#$%^&*()_+-=[]{}|;:,.<>?");
     }
 
-    // Validate Selection
+
+    // Validate Character Selection
 
     if (categories.length === 0) {
+
         errorMessage.textContent =
             "Please select at least one character type.";
 
@@ -80,14 +91,13 @@ function generatePassword() {
     }
 
     if (length < categories.length) {
+
         errorMessage.textContent =
             "Password length must be at least the number of selected categories.";
 
         return;
     }
 
-    errorMessage.textContent = "";
-    copyMessage.textContent = "";
 
     // Combine Character Categories
 
@@ -97,16 +107,25 @@ function generatePassword() {
         allCharacters += " ";
     }
 
+
     // Prevent Repeating Characters
 
     if (!repeating && length > new Set(allCharacters).size) {
+
         errorMessage.textContent =
             "Not enough unique characters for this password length.";
 
         return;
     }
 
-    // Guarantee at least one character from every selected category
+
+    // Clear Previous Messages
+
+    errorMessage.textContent = "";
+    copyMessage.textContent = "";
+
+
+    // Guarantee At Least One Character From Each Selected Category
 
     let passwordCharacters = [];
 
@@ -118,6 +137,7 @@ function generatePassword() {
 
     });
 
+
     // Generate Remaining Characters
 
     while (passwordCharacters.length < length) {
@@ -127,10 +147,13 @@ function generatePassword() {
         const character = allCharacters[index];
 
         if (repeating || !passwordCharacters.includes(character)) {
+
             passwordCharacters.push(character);
+
         }
 
     }
+
 
     // Shuffle Password Characters
 
@@ -143,11 +166,16 @@ function generatePassword() {
 
     }
 
+
+    // Create Final Password
+
     const password = passwordCharacters.join("");
+
 
     // Display Password
 
     passwordDisplay.value = password;
+
 
     // Check Password Strength
 
@@ -156,7 +184,9 @@ function generatePassword() {
 }
 
 
-// Password Strength Checker
+// ======================================
+// PASSWORD STRENGTH CHECKER
+// ======================================
 
 function checkStrength(password, poolSize) {
 
@@ -164,28 +194,47 @@ function checkStrength(password, poolSize) {
 
     let strength = "";
     let percentage = 0;
+    let color = "";
+
 
     if (entropy < 40) {
+
         strength = "Weak";
         percentage = 25;
+        color = "#ef4444";
+
     }
 
     else if (entropy < 60) {
+
         strength = "Moderate";
         percentage = 50;
+        color = "#f59e0b";
+
     }
 
     else if (entropy < 80) {
+
         strength = "Strong";
         percentage = 75;
+        color = "#2878cf";
+
     }
 
     else {
+
         strength = "Very Strong";
         percentage = 100;
+        color = "#22a06b";
+
     }
 
+
+    // Update Strength Indicator
+
     strengthBar.style.width = percentage + "%";
+
+    strengthBar.style.background = color;
 
     strengthText.textContent =
         "Password strength: " + strength;
@@ -193,24 +242,33 @@ function checkStrength(password, poolSize) {
 }
 
 
-// Copy Password
+// ======================================
+// COPY PASSWORD TO CLIPBOARD
+// ======================================
 
 copyBtn.addEventListener("click", async function () {
 
     const password = passwordDisplay.value;
 
     if (!password) {
-        copyMessage.textContent = "Generate a password first.";
+
+        copyMessage.textContent =
+            "Generate a password first.";
+
         return;
     }
+
 
     try {
 
         await navigator.clipboard.writeText(password);
 
-        copyMessage.textContent = "Password copied successfully!";
+        copyMessage.textContent =
+            "Password copied successfully!";
 
-    } catch (error) {
+    }
+
+    catch (error) {
 
         copyMessage.textContent =
             "Unable to copy. Please copy manually.";
@@ -220,11 +278,15 @@ copyBtn.addEventListener("click", async function () {
 });
 
 
-// Generate Button
+// ======================================
+// GENERATE PASSWORD BUTTON
+// ======================================
 
 generateBtn.addEventListener("click", generatePassword);
 
 
-// Generate Initial Password
+// ======================================
+// GENERATE INITIAL PASSWORD
+// ======================================
 
 generatePassword();
