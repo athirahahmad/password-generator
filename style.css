@@ -1,0 +1,277 @@
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #5145b8;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+/* Main Container */
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 850px;
+
+    border-radius: 15px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #222;
+}
+
+header p {
+    color: #777;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Generator Section */
+
+.generator {
+    padding: 40px 35px;
+}
+
+/* Password Display */
+
+.password-box {
+    display: flex;
+    align-items: center;
+
+    border: 2px solid #ccc;
+    border-radius: 8px;
+
+    padding: 12px 15px;
+    gap: 10px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    color: #222;
+    background: transparent;
+}
+
+.copy-btn {
+    border: none;
+    background: transparent;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+.copy-btn:hover {
+    transform: scale(1.1);
+}
+
+.copy-message {
+    min-height: 20px;
+    margin-top: 8px;
+
+    font-size: 13px;
+    color: #5145b8;
+}
+
+/* Strength Indicator */
+
+.strength-container {
+    margin-top: 12px;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 8px;
+
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    height: 100%;
+    width: 0%;
+
+    background: #e6c84b;
+    transition: width 0.3s ease;
+}
+
+#strengthText {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Password Length */
+
+.length-section {
+    margin-top: 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+
+    font-size: 20px;
+}
+
+#lengthValue {
+    font-weight: bold;
+}
+
+#length {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #6535f5;
+}
+
+/* Character Options */
+
+.options-section {
+    margin-top: 45px;
+}
+
+.options-section h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 17px;
+    color: #555;
+
+    cursor: pointer;
+}
+
+.option input {
+    width: 20px;
+    height: 20px;
+
+    accent-color: #6535f5;
+    cursor: pointer;
+}
+
+/* Generate Button */
+
+.generate-btn {
+    width: 100%;
+    margin-top: 40px;
+
+    padding: 20px;
+
+    background: #6535f5;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.generate-btn:hover {
+    background: #4c20d4;
+    transform: translateY(-2px);
+}
+
+/* Error Message */
+
+.error-message {
+    color: #d93025;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+
+    border-top: 1px solid #eee;
+
+    color: #888;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .generator {
+        padding: 25px 20px;
+    }
+
+    .password-box input {
+        font-size: 16px;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section-heading {
+        font-size: 17px;
+    }
+
+    .generate-btn {
+        font-size: 16px;
+    }
+
+}
