@@ -1,49 +1,57 @@
 # 🔐 Password Generator
 
-A simple and responsive web-based password generator built using HTML, CSS, and JavaScript. This application allows users to create random passwords with customizable lengths and character combinations.
+A modern, responsive web-based password generator built using HTML, CSS, and JavaScript. Generate random passwords with customizable lengths and character combinations through a simple and user-friendly interface.
 
 ## 🌐 Live Demo
 
-[Try Password Generator](https://athirahahmad.github.io/password-generator/)
+**[Try Password Generator](https://athirahahmad.github.io/password-generator/)**
 
 ## ✨ Features
 
-- Generate random passwords.
-- Customizable password length (8–64 characters).
-- Uppercase letters (A–Z).
-- Lowercase letters (a–z).
-- Numbers (0–9).
-- Special characters (!@#$%^&*).
-- Option to allow repeating characters.
-- Option to include spaces.
-- Copy generated passwords to clipboard.
-- Password strength indicator.
-- Responsive design for desktop and mobile devices.
+- **Random Password Generation** – Generate passwords instantly.
+- **Customizable Length** – Choose password lengths between 8 and 64 characters.
+- **Lowercase Letters** – Include a-z.
+- **Uppercase Letters** – Include A-Z.
+- **Numbers** – Include 0-9.
+- **Special Characters** – Include symbols such as !@#$%^&*.
+- **Repeating Characters** – Choose whether characters can repeat.
+- **Include Spaces** – Option to include spaces in passwords.
+- **Copy to Clipboard** – Copy generated passwords with one click.
+- **Password Strength Indicator** – Displays estimated password strength.
+- **Responsive Design** – Compatible with desktop and mobile devices.
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript
-- Web Crypto API
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Password generation and functionality |
+| Web Crypto API | Cryptographically secure random number generation |
 
 ## 📸 Preview
 
-The application features a simple interface with a password display, length slider, character selection options, and a generate button.
+Visit the live application to explore the interface and password generation features.
 
 ## 🚀 Getting Started
+
+### Run Locally
 
 1. Clone this repository:
 
    ```bash
-   git clone YOUR-REPOSITORY-URL
+   git clone https://github.com/athirahahmad/password-generator.git
    ```
 
-2. Open the project folder.
+2. Navigate to the project folder:
 
-3. Open `index.html` in your browser.
+   ```bash
+   cd password-generator
+   ```
 
-No additional installation is required.
+3. Open `index.html` in your web browser.
+
+No additional installation or dependencies are required.
 
 ## 📁 Project Structure
 
@@ -56,17 +64,23 @@ password-generator/
 └── README.md
 ```
 
+## 🔒 Security
+
+This project uses the browser's Web Crypto API to generate cryptographically secure random values instead of the standard Math.random() function.
+
+Passwords are generated directly in the browser without requiring a backend server.
+
 ## 📚 Learning Objectives
 
-This project was created to practise:
+This project was developed to practise:
 
 - HTML structure and web development.
 - CSS styling and responsive design.
 - JavaScript functions and event handling.
-- Random password generation.
+- Password generation algorithms.
+- Browser-based cryptographic randomness.
 - Basic password security concepts.
-- Using the Web Crypto API.
 
 ## 👩‍💻 Author
 
-Created as a personal programming project to develop web development and cybersecurity-related programming skills.
+Created as a personal programming project to develop web development skills and explore fundamental cybersecurity concepts.
