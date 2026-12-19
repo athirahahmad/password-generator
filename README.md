@@ -4,7 +4,7 @@ A simple and responsive web-based password generator built using HTML, CSS, and 
 
 ## 🌐 Live Demo
 
-[Try Password Generator](https://YOUR-USERNAME.github.io/password-generator/)
+[Try Password Generator](https://athirahahmad.github.io/password-generator/)
 
 ## ✨ Features
 
